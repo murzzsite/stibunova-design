@@ -121,3 +121,18 @@
   }, { threshold: 0.4 });
   counters.forEach(el => countIO.observe(el));
 })();
+
+/* cookie-плашка */
+(function(){
+  var K='sti_cookie',v=null;
+  try{v=localStorage.getItem(K);}catch(e){}
+  if(v)return;
+  var b=document.createElement('div');
+  b.className='ck';b.setAttribute('role','region');b.setAttribute('aria-label','Использование cookie');
+  b.innerHTML='<p>Сайт использует cookie и данные браузера, чтобы работать корректно. Подробнее в <a href="privacy.html#cookie">политике конфиденциальности</a>.</p><button type="button" class="ck__btn">Понятно</button>';
+  b.querySelector('button').addEventListener('click',function(){
+    try{localStorage.setItem(K,'1');}catch(e){}
+    if(b.parentNode)b.parentNode.removeChild(b);
+  });
+  document.body.appendChild(b);
+})();
