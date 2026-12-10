@@ -365,6 +365,8 @@ a { color: inherit; text-decoration: none; }
 .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .shot { position: relative; display: block; overflow: hidden; border-radius: var(--radius); aspect-ratio: 1; background: var(--stone); cursor: zoom-in; }
 .shot--big { grid-column: span 2; grid-row: span 2; }
+.gallery--ref { grid-template-columns: repeat(3, 1fr); }
+.gallery__sub { margin: 44px 0 18px; text-align: center; color: var(--ink-soft); font-size: 15px; }
 .shot--wide { grid-column: span 2; aspect-ratio: 4 / 3; }
 .shot--big img { object-position: 38% 50%; }
 .shot--desk img { object-position: 50% 82%; }
@@ -416,6 +418,7 @@ html.lb-lock { overflow: hidden; }
   .hero__photo img { aspect-ratio: 1 / 1; object-position: 50% 45%; }
   .hero__visual .hero__card { order: 1; margin: 0; max-width: none; }
   .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .gallery--ref { grid-template-columns: repeat(2, 1fr); }
   .shot--big { aspect-ratio: 4 / 3; }
   .shot--wide { grid-column: span 1; aspect-ratio: 1; }
   .about { grid-template-columns: minmax(0, 1fr); gap: 40px; }
