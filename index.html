@@ -15,7 +15,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Виктория Стибунова - дизайн интерьера под ключ, Москва">
 <meta property="og:description" content="Дизайн-проект, авторский надзор, комплектация и подбор искусства. Полное сопровождение интерьера от идеи до заезда.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://design.vikastibunova.ru/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://design.vikastibunova.ru/img/og.jpg">
 <meta name="twitter:title" content="Виктория Стибунова - дизайн интерьера под ключ, Москва">
 <meta name="twitter:description" content="Дизайн-проект, авторский надзор, комплектация и подбор искусства. Полное сопровождение интерьера от идеи до заезда.">
 <script type="application/ld+json">
@@ -24,7 +26,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="img/hero-living.webp" imagesrcset="img/hero-living-sm.webp 560w, img/hero-living.webp 896w" imagesizes="(max-width: 900px) 100vw, 520px">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 
@@ -32,6 +35,8 @@
   <div class="header__inner container">
     <a href="#top" class="logo">Стибунова<span class="logo__suffix"> · дизайн интерьера</span></a>
     <nav class="nav" id="nav">
+      <a href="#gallery">Интерьеры</a>
+      <a href="#about">Обо мне</a>
       <a href="#services">Услуги</a>
       <a href="#prices">Цены</a>
       <a href="#process">Процесс</a>
@@ -50,7 +55,7 @@
 <main id="top">
 
   <!-- 1. HERO -->
-  <section class="hero">
+  <section class="hero hero--photo">
     <div class="container hero__inner">
       <div class="hero__text reveal">
         <p class="eyebrow">Дизайнер интерьера под ключ</p>
@@ -58,7 +63,7 @@
         <p class="hero__lead">Беру проект от идеи до заезда: дизайн-проект с визуализацией, авторский надзор на объекте, комплектация чистовыми материалами и мебелью, подбор инвестиционного искусства. Работаю в Москве, объекты - от квартиры до дома.</p>
         <div class="hero__cta">
           <a href="#form" class="btn btn--primary btn--lg">Обсудить проект</a>
-          <a href="#services" class="btn btn--outline btn--lg">Смотреть услуги</a>
+          <a href="#gallery" class="btn btn--outline btn--lg">Смотреть интерьеры</a>
         </div>
         <div class="hero__stats">
           <div class="stat"><span class="stat__num" data-target="5">0</span><span class="stat__suffix"> услуг</span><span class="stat__label">от проекта до приёмки «под ключ»</span></div>
@@ -66,6 +71,10 @@
           <div class="stat"><span class="stat__num" data-target="5">0</span><span class="stat__suffix"></span><span class="stat__label">направлений стиля - от минимализма до фьюжна</span></div>
         </div>
       </div>
+      <div class="hero__visual">
+        <figure class="hero__photo">
+          <img src="img/hero-living.webp" srcset="img/hero-living-sm.webp 560w, img/hero-living.webp 896w" sizes="(max-width: 900px) 100vw, 520px" width="896" height="1152" alt="Гостиная в тёплых бежевых тонах с лепниной, круглой люстрой и большим угловым диваном" fetchpriority="high">
+        </figure>
       <div class="hero__card reveal">
         <p class="hero__card-title">Дизайн-проект - от м²</p>
         <div class="hero__card-row">
@@ -86,6 +95,60 @@
           <span class="hero__card-value">от 50 000 ₽</span>
         </div>
         <p class="hero__card-note">Точная стоимость зависит от площади и состава проекта - рассчитаю на консультации.</p>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1.5 ГАЛЕРЕЯ -->
+  <section class="section gallery-section" id="gallery">
+    <div class="container">
+      <p class="eyebrow eyebrow--center">Интерьеры</p>
+      <h2 class="section__title section__title--center">Посмотрите, какое настроение вам ближе</h2>
+      <div class="gallery">
+        <a class="shot shot--big" href="img/living-beige.webp" data-caption="Тёплая гостиная">
+          <img src="img/living-beige.webp" width="700" height="700" alt="Светлая гостиная с молдингами, картиной и бежевым диваном" loading="lazy">
+          <span class="shot__cap">Тёплая гостиная</span>
+        </a>
+        <a class="shot " href="img/hall-green.webp" data-caption="Зелёная прихожая">
+          <img src="img/hall-green.webp" width="700" height="700" alt="Прихожая с зелёными стеновыми панелями, латунными бра и мраморным полом" loading="lazy">
+          <span class="shot__cap">Зелёная прихожая</span>
+        </a>
+        <a class="shot " href="img/living-blue.webp" data-caption="Цвет и искусство">
+          <img src="img/living-blue.webp" width="700" height="700" alt="Гостиная с синим бархатным диваном и крупной абстрактной картиной" loading="lazy">
+          <span class="shot__cap">Цвет и искусство</span>
+        </a>
+        <a class="shot " href="img/loft-office.webp" data-caption="Офис в духе лофта">
+          <img src="img/loft-office.webp" width="700" height="700" alt="Офис в стиле лофт с бетонным потолком, деревом и растениями" loading="lazy">
+          <span class="shot__cap">Офис в духе лофта</span>
+        </a>
+        <a class="shot " href="img/staircase.webp" data-caption="Парадная лестница">
+          <img src="img/staircase.webp" width="700" height="700" alt="Чёрно-белый холл с изогнутой лестницей и арочным окном" loading="lazy">
+          <span class="shot__cap">Парадная лестница</span>
+        </a>
+        <a class="shot " href="img/house-forest.webp" data-caption="Дом в лесу">
+          <img src="img/house-forest.webp" width="700" height="700" alt="Тёмный дом с панорамными окнами среди сосен" loading="lazy">
+          <span class="shot__cap">Дом в лесу</span>
+        </a>
+      </div>
+      <p class="gallery__note">Нажмите на картинку, чтобы рассмотреть крупно. Понравилась какая-то - напишите, с неё и начнём разговор. Это визуальные образы с vikastibunova.ru, ориентир по стилю.</p>
+      <div class="gallery__cta"><a href="#form" class="btn btn--primary btn--lg">Хочу так же</a></div>
+    </div>
+  </section>
+
+  <!-- 1.7 ОБО МНЕ -->
+  <section class="section section--alt" id="about">
+    <div class="container about">
+      <div class="about__photos">
+        <img class="about__main" src="img/viktoria-sofa.webp" width="733" height="1100" alt="Виктория Стибунова, дизайнер интерьера" loading="lazy">
+        <img class="about__small" src="img/viktoria-event.webp" width="480" height="764" alt="Виктория Стибунова на мероприятии для дизайнеров интерьера" loading="lazy">
+      </div>
+      <div class="about__text">
+        <p class="eyebrow">Обо мне</p>
+        <h2>Виктория Стибунова</h2>
+        <p>Дизайнер интерьера под ключ в Москве. Беру проект от идеи до заезда: планировка, визуализация, надзор на объекте, комплектация материалами и мебелью, искусство для стен.</p>
+        <p>Вам не нужно держать в голове поставщиков, бригаду и сроки поставок. Заезжаете и живёте.</p>
+        <a href="#form" class="btn btn--primary btn--lg">Обсудить проект</a>
       </div>
     </div>
   </section>
@@ -173,6 +236,9 @@
           <p>Разбор задачи, планировки и бюджета, рекомендации по стилю и составу проекта.</p>
           <span class="srv__price">10 000 ₽</span>
         </div>
+        <figure class="tile">
+          <img src="img/detail-art.webp" width="400" height="400" alt="Абстрактная картина над синим диваном" loading="lazy">
+        </figure>
       </div>
     </div>
   </section>
@@ -207,6 +273,11 @@
     <div class="container">
       <p class="eyebrow eyebrow--center">Как строится работа</p>
       <h2 class="section__title section__title--center">Процесс работы</h2>
+      <div class="details">
+        <img src="img/detail-chandelier.webp" width="528" height="396" alt="Круглая люстра и лепнина на потолке" loading="lazy">
+        <img src="img/detail-green.webp" width="440" height="330" alt="Зелёная бархатная банкетка на мраморном полу" loading="lazy">
+        <img src="img/detail-house.webp" width="480" height="360" alt="Панорамные окна дома с тёмным фасадом" loading="lazy">
+      </div>
       <div class="steps">
         <div class="step reveal">
           <span class="step__num">01</span>
@@ -273,6 +344,9 @@
           <h3>Лофт</h3>
           <p>Открытые пространства, фактурные материалы, индустриальные акценты.</p>
         </div>
+        <figure class="tile">
+          <img src="img/detail-window.webp" width="400" height="400" alt="Арочное окно над кованой лестницей" loading="lazy">
+        </figure>
       </div>
     </div>
   </section>
@@ -363,6 +437,7 @@
         </form>
       </div>
       <div class="form-side reveal">
+        <img class="form-side__ava" src="img/viktoria-portrait.webp" width="320" height="320" alt="Виктория Стибунова" loading="lazy">
         <h3>Или напишите напрямую</h3>
         <p>Быстрее всего ответить в Telegram - обычно на связи в течение дня.</p>
         <div class="form-side__links">
@@ -413,6 +488,13 @@
   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5L2.7 10.9c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.9 5.7c.2.6.4.8.9.8.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.6.2 1.8-.8l3.3-15.4c.3-1.2-.5-1.8-1-1.5zM8.5 13.6l9-5.7c.4-.3.8-.1.5.2l-7.3 6.6-.3 3.1-1-3.9z"/></svg>
 </a>
 
-<script src="script.js"></script>
+<dialog class="lb" id="lightbox" aria-label="Просмотр интерьера">
+  <button type="button" class="lb__btn lb__close" aria-label="Закрыть">&times;</button>
+  <button type="button" class="lb__btn lb__prev" aria-label="Предыдущее фото">&#8249;</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="lb__btn lb__next" aria-label="Следующее фото">&#8250;</button>
+</dialog>
+
+<script src="script.js?v=2"></script>
 </body>
 </html>

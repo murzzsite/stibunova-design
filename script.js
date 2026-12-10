@@ -93,7 +93,7 @@
 
   // Reveal on scroll
   const targets = document.querySelectorAll(
-    '.adv, .srv, .step, .fit, .style-card, .faq__item, .form, .hero__card, .hero__text, .form-col, .form-side'
+    '.adv, .srv, .step, .fit, .style-card, .faq__item, .form, .hero__card, .hero__text, .form-col, .form-side, .shot, .about__photos, .about__text, .tile'
   );
   targets.forEach(el => el.classList.add('reveal'));
   const io = new IntersectionObserver(entries => {
@@ -135,4 +135,36 @@
     if(b.parentNode)b.parentNode.removeChild(b);
   });
   document.body.appendChild(b);
+})();
+
+/* увеличение фото по клику */
+(function(){
+  var lb=document.getElementById('lightbox');
+  var links=[].slice.call(document.querySelectorAll('.gallery .shot'));
+  if(!lb||!links.length||typeof lb.showModal!=='function')return;
+  var img=lb.querySelector('img'),cap=lb.querySelector('figcaption'),i=0,x0=null;
+  function show(n){
+    i=(n+links.length)%links.length;
+    img.src=links[i].getAttribute('href');
+    img.alt=links[i].querySelector('img').alt;
+    cap.textContent=links[i].dataset.caption;
+  }
+  links.forEach(function(a,n){a.addEventListener('click',function(e){
+    e.preventDefault();show(n);lb.showModal();document.documentElement.classList.add('lb-lock');
+  });});
+  lb.querySelector('.lb__close').addEventListener('click',function(){lb.close();});
+  lb.querySelector('.lb__prev').addEventListener('click',function(){show(i-1);});
+  lb.querySelector('.lb__next').addEventListener('click',function(){show(i+1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.close();});
+  lb.addEventListener('close',function(){document.documentElement.classList.remove('lb-lock');});
+  lb.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft')show(i-1);
+    if(e.key==='ArrowRight')show(i+1);
+  });
+  lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){
+    if(x0===null)return;
+    var d=e.changedTouches[0].clientX-x0;x0=null;
+    if(Math.abs(d)>50)show(i+(d<0?1:-1));
+  });
 })();
