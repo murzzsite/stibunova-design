@@ -449,3 +449,16 @@ html.lb-lock { overflow: hidden; }
   .hero--photo ~ .section .price-table th, .hero--photo ~ .section .price-table td { padding: 12px 12px; font-size: 14px; }
   .hero--photo ~ .section .price-table td:last-child { white-space: normal; text-align: right; }
 }
+@media (max-width: 600px) {
+  .header .logo__suffix { display: none; }
+  .header__inner { gap: 8px; padding-inline: 14px; }
+  .header__actions { gap: 8px; }
+  .header__actions .btn--primary { padding: 10px 12px; font-size: 14px; }
+  .header__actions .burger { align-items: center; }
+}
+@media (max-width: 380px) {
+  .header__inner { gap: 4px; padding-inline: 10px; }
+  .header .logo { font-size: 18px; }
+  .header__actions { gap: 4px; }
+  .header__actions .btn--primary { padding: 9px 10px; font-size: 13px; }
+}
