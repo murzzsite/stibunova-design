@@ -29,7 +29,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero-living.webp" imagesrcset="img/hero-living-sm.webp 560w, img/hero-living.webp 896w" imagesizes="(max-width: 900px) 100vw, 520px">
 <link rel="stylesheet" href="styles.css?v=4">
-</head>
+<style>
+#plan-options button{background:var(--cream);border:1px solid var(--accent-dark);padding:11px 17px;border-radius:26px;font:inherit;color:var(--accent-dark);cursor:pointer}
+#plan-options button[aria-pressed=true]{background:var(--accent-dark);color:var(--white)}
+#plan-options button:focus-visible,#plan-next:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#plan h2{max-width:26ch;margin-bottom:16px}
+</style></head>
 <body>
 
 <header class="header" id="header">
@@ -444,6 +449,22 @@
   </section>
 
   <!-- 9. ФОРМА -->
+  <section id="plan" aria-labelledby="plan-h" style="scroll-margin-top:90px;padding:48px 0">
+    <div class="container">
+      <p class="eyebrow">После получения ключей</p>
+      <h2 class="section__title" id="plan-h">Что проверить на плане квартиры до ремонта</h2>
+      <p style="max-width:62ch;margin:0 0 20px">Выберите, с какого вопроса хотите начать. Я покажу, что стоит отметить на плане перед разговором с дизайнером.</p>
+      <div id="plan-options" style="display:flex;flex-wrap:wrap;gap:12px">
+        <button type="button" aria-pressed="true">Кухня и техника</button>
+        <button type="button" aria-pressed="false">Шкафы и хранение</button>
+        <button type="button" aria-pressed="false">Мебель и свет</button>
+      </div>
+      <div style="background:var(--white);border-left:3px solid var(--accent);max-width:760px;padding:22px;margin-top:18px">
+        <p id="plan-note" aria-live="polite">Нарисуйте на плане открытые дверцы холодильника и посудомоечной машины. Проверьте, можно ли в этот момент пройти к столу и выдвинуть соседний ящик. Отметьте место, куда удобно поставить горячую посуду.</p>
+        <a href="#form" id="plan-next" style="display:inline-block;color:var(--accent-dark);margin-top:16px;text-underline-offset:4px">Обсудить кухню с Викторией ↓</a>
+      </div>
+    </div>
+  </section>
   <section class="section section--alt" id="form">
     <div class="container form-section">
       <div class="form-col reveal">
@@ -527,6 +548,6 @@
   <button type="button" class="lb__btn lb__next" aria-label="Следующее фото">&#8250;</button>
 </dialog>
 
-<script src="script.js?v=2"></script>
+<script src="script.js?v=2912-plan"></script>
 </body>
 </html>

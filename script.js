@@ -40,6 +40,32 @@
     });
   });
 
+  const options = [...document.querySelectorAll('#plan-options button')];
+  const note = document.querySelector('#plan-note');
+  const next = document.querySelector('#plan-next');
+  const notes = [note.textContent,
+    'Отметьте путь от входной двери до места, где оставляете обувь, сумку, коляску или велосипед. Откройте на плане двери шкафа. Не перекрывают ли они проход к ванной или в комнату?',
+    'Сначала расставьте кровать, рабочий стол и диван. Отметьте места, где вы обычно читаете, работаете и заряжаете телефон. Проверьте, не окажется ли нужная розетка за изголовьем или спинкой дивана.'];
+  const titles = ['Обсудить кухню с Викторией ↓','Обсудить хранение с Викторией ↓','Обсудить мебель и свет с Викторией ↓'];
+  let choice=0, lastDraft='';
+  options.forEach((button,i)=>button.addEventListener('click',()=>{
+    choice=i;
+    options.forEach((item,j)=>item.setAttribute('aria-pressed',String(j===i)));
+    note.textContent=notes[i];
+    next.textContent=titles[i];
+  }));
+  next.addEventListener('click',()=>{
+    const field=document.querySelector('#leadForm textarea[name="comment"]');
+    if (!field || (field.value.trim() && field.value!==lastDraft)) return;
+    lastDraft='Хочу обсудить планировку квартиры. Меня интересует тема «'+options[choice].textContent+'».';
+    field.value=lastDraft;
+  });
+  function buildingSource(search) {
+    const codes=new URLSearchParams(search).getAll('utm_content');
+    if(codes.length !== 1) return '';
+    return new Map([['buninskie7','Бунинские кварталы, дом 7'],['vereyskaya41','Верейская 41'],['kvartal_voda','Квартал на воде']]).get(codes[0])||'';
+  }
+
   // ===== FORM SUBMIT → CLOUDFLARE WORKER → TELEGRAM =====
   const form = document.getElementById('leadForm');
   form?.addEventListener('submit', async e => {
@@ -52,6 +78,8 @@
     fd.forEach((v, k) => { payload[k] = v; });
 
     if (payload._gotcha) return;
+    const source = buildingSource(window.location.search);
+    if (source) payload['Ссылка перехода']=source;
 
     if (!payload.name || (!payload.phone && !payload.contact)) {
       alert('Заполните имя и контактные данные');
